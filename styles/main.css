@@ -1959,7 +1959,7 @@ section#work {
   margin-top: var(--space-2xl);
 }
 
-.project-detailed-section > div > :is(p, ul, ol, blockquote, h3, h4):not(:has(img, iframe, video)) {
+.project-detailed-section > div {
   max-width: 68ch;
 }
 .project-detailed-section h2 {

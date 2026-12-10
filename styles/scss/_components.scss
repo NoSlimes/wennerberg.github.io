@@ -429,9 +429,9 @@ section#work {
 }
 
 .project-detailed-section {
-  // Reading width: text lines stay under ~70 characters, while screenshots, embeds
-  // and code blocks keep the full column, so the visuals stand out from the text
-  > div > :is(p, ul, ol, blockquote, h3, h4):not(:has(img, iframe, video)) {
+  // Reading width: text lines stay under ~70 characters, and screenshots, embeds
+  // and code blocks share that same column so nothing sticks out past the text
+  > div {
     max-width: 68ch;
   }
 

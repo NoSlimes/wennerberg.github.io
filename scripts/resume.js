@@ -1,7 +1,7 @@
 // Resume page: draws the PDF as "paper" with pdf.js, sized to the column and
 // sharp on high-DPI screens; redrawn when the width changes.
 
-const RESUME_PDF = '/assets/documents/Elias Wennerberg_Resume_2026_Q4.pdf';
+const RESUME_PDF = '/assets/documents/Elias Wennerberg_CV_2026_EN.pdf';
 
 document.getElementById('resume-download').href = RESUME_PDF;
 document.getElementById('resume-open').href = RESUME_PDF;

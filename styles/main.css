@@ -2303,6 +2303,12 @@ section#work {
   justify-content: center;
 }
 
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
 .hidden-notice__links {
   display: flex;
   flex-wrap: wrap;

@@ -837,6 +837,13 @@ section#work {
   }
 }
 
+// Link buttons under a project or experience intro (Website, Blog, GitHub, ...)
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
 // Pages that do exist (not-found message), as pills like "On This Page"
 .hidden-notice__links {
   display: flex;

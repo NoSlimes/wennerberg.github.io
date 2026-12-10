@@ -39,9 +39,9 @@ highlights:
 - Built data-driven wave configs for rapid showcase tuning
 - Designed multi-point generator damage to fix enemy targeting
 galleryImages:
-- https://img.itch.zone/aW1hZ2UvMzc4NzU5My8yMjU4Mzk2MS5wbmc=/original/3EpW29.png
-- https://img.itch.zone/aW1hZ2UvMzc4NzU5My8yMjU4Mzk1OS5wbmc=/original/UQBgmH.png
-- https://img.itch.zone/aW1hZ2UvMzc4NzU5My8yMjU4Mzk1Ny5wbmc=/original/h7Q0By.png
+- /assets/uploads/slaylien-01.webp
+- /assets/uploads/slaylien-02.webp
+- /assets/uploads/slaylien-03.webp
 videoURL: https://youtu.be/BY15e9aDYMk?t=3
 ---
 

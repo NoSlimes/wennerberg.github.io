@@ -38,7 +38,7 @@ highlights:
 - Built the dialog system for popups and queued speech bubbles
 galleryImages:
 - /assets/uploads/dead_sector.jpg
-- https://img.itch.zone/aW1hZ2UvMzM3OTAxMS8yMDE3NzQ1MS5wbmc=/original/gtnvjO.png
+- /assets/uploads/dead_sector-01.webp
 videoURL: ''
 ---
 

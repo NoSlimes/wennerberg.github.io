@@ -1128,7 +1128,7 @@ html {
   outline-offset: 2px;
 }
 .site_sidebar .sidebar_socials {
-  padding: var(--space-m) var(--space-l);
+  padding: var(--space-s) var(--space-l);
   border-top: 1px solid var(--theme-border);
 }
 .site_sidebar .sidebar_socials .social_list {

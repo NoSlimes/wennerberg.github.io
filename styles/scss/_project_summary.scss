@@ -83,6 +83,14 @@
   transform: scale(1.01);
 }
 
+// Touch screens can't hover, so show the art in focus from the start
+@media (hover: none) {
+  .summary_container .card-bg {
+    filter: brightness(0.85);
+    transform: scale(1.01);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .summary_container .card-bg,
   .summary_container:hover .card-bg,

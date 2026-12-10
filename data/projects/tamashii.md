@@ -9,7 +9,7 @@ links:
   github: ''
   demo: https://futuregames.itch.io/tamashii
 card:
-  description: 2.5D two player side scroller in Unreal Engine 5 where players control 2 characters tethered together. I primarily worked on the tether mechanic and player movement.
+  description: 2.5D two-player side-scrolling platformer in Unreal Engine 5, where the two characters are tethered together. I mainly worked on the tether and player movement.
   imageCaption: Splash screen for Tamashii
   duration: 4 weeks
   teamSize: 11
@@ -38,7 +38,7 @@ highlights:
 - Built and tuned player movement features including wall jump and double jump.
 ---
 
-Tamashii is a 2.5D co-op platformer built in Unreal Engine 5 where both players are linked by a tether. The main technical challenge was balancing physical coupling with responsive controls so the tether creates meaningful cooperation without making traversal feel unstable.
+Tamashii is a 2.5D two-player side-scrolling platformer built in Unreal Engine 5 where both players are linked by a tether. The main technical challenge was balancing physical coupling with responsive controls so the tether creates meaningful cooperation without making traversal feel unstable.
 
 ## My Role
 

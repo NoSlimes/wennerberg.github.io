@@ -42,7 +42,7 @@ galleryImages:
 videoURL: ''
 ---
 
-Dead Sector is a top-down sci-fi shooter where the player has to find their way off an alien-infested space ship. It was made in 4 weeks by a team of 16 at Futuregames. I worked on the parts that tie the game together: the menus, the quest system, scene loading and dialog, plus a couple of shared tools the rest of the team used. The in-game HUD, like the action bar and the health and mana bars, was made by others.
+Dead Sector is a top-down sci-fi shooter where the player has to find their way off an alien-infested space ship. It was made in 4 weeks by a team of 16 at Futuregames. I worked on the parts that tie the game together: the menus, the quest system, scene loading and dialog, plus a couple of small tools of my own. The in-game HUD, like the action bar and the health and mana bars, was made by others.
 
 ## Menu Views
 

@@ -85,7 +85,6 @@ summaries:
   detailPageUrl: /project.html?id=cat-survival-craft
   links:
     github: ''
-  stub: true
 - id: slaylien
   title: Slaylien
   navTitle: Slaylien

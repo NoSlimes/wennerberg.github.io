@@ -9,3 +9,11 @@ experiences:
   navTitle: Futuregames
   hidden: false
   locked: false
+  title: Futuregames
+  role: Game Programming (YH)
+  dates: Sep 2024 – Dec 2026
+  points:
+  - Four team game projects in Unity and Unreal Engine 5, in teams of up to 16
+  - Started in C# and Unity, then moved on to C++ and Unreal Engine 5
+  - Solo graduation project, a networked survival-crafting prototype in Unity 6
+  detailPageUrl: /experience.html?id=futuregames

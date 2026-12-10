@@ -618,6 +618,104 @@ section#showreel .showreel-clip__role + .showreel-clip__role::before {
   color: var(--theme-accent);
 }
 
+section#experience {
+  color: var(--theme-text-primary);
+  padding-bottom: 0;
+}
+section#experience[hidden] {
+  display: none;
+}
+section#experience > .project-card-section__header {
+  max-width: 1100px;
+  margin: 0 auto var(--space-m);
+}
+
+.experience-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: var(--space-m);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.experience-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m) var(--space-m);
+  border: 1px solid var(--theme-border);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(var(--theme-accent-rgb), 0.07), rgba(var(--theme-bg-primary-rgb), 0.6) 60%);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.experience-card:hover, .experience-card:focus-within {
+  border-color: rgba(var(--theme-accent-rgb), 0.6);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-card {
+    transition: border-color 0.2s ease;
+  }
+  .experience-card:hover, .experience-card:focus-within {
+    transform: none;
+  }
+}
+
+.experience-card__title {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.experience-card__link {
+  color: var(--theme-text-primary);
+  text-decoration: none;
+}
+.experience-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.experience-card__link:focus-visible {
+  outline: none;
+}
+
+.experience-card:has(.experience-card__link:focus-visible) {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+
+.experience-card__meta {
+  margin: 0.2rem 0 0;
+  font-size: var(--step--1);
+  color: var(--theme-text-secondary);
+}
+.experience-card__meta span {
+  white-space: nowrap;
+}
+
+.experience-card__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+.experience-card__points li::marker {
+  color: var(--theme-accent);
+}
+
+.experience-card__more {
+  margin-top: auto;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--theme-accent);
+}
+
 section#about-page {
   color: var(--theme-text-primary);
   padding-top: var(--space-2xl);

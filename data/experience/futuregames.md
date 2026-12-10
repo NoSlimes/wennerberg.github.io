@@ -30,6 +30,13 @@ highlights:
 - Built gameplay systems in team projects of 11-16 people, in both Unity and Unreal Engine 5.
 - Learned C# and Unity first, then added C++ and Unreal Engine 5.
 - Worked closely with artists and designers on every game project, from first pitch to shipped build.
+card:
+  role: Game Programming (YH)
+  dates: Sep 2024 – Dec 2026
+  points:
+  - Four team game projects in Unity and Unreal Engine 5, in teams of up to 16
+  - Started in C# and Unity, then moved on to C++ and Unreal Engine 5
+  - Solo graduation project, a networked survival-crafting prototype in Unity 6
 links:
   github: ''
   website: 'https://futuregames.se/'

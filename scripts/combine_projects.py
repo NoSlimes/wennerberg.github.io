@@ -171,8 +171,14 @@ def check_content():
             if section and section not in sections:
                 problems.append(f"{rel}: section '{section}' is not in data/sections.yml")
             note_flairs(rel, (meta.get("card") or {}).get("flairs"))
-        elif not meta.get("experienceName"):
-            problems.append(f"{rel}: experienceName is empty")
+        else:
+            if not meta.get("experienceName"):
+                problems.append(f"{rel}: experienceName is empty")
+            points = (meta.get("card") or {}).get("points") or []
+            if not isinstance(points, list) or not all(isinstance(p, str) for p in points):
+                problems.append(f"{rel}: card.points must be a list of plain text (a ': ' inside a point needs quotes)")
+            elif len(points) > 3:
+                problems.append(f"{rel}: card.points has {len(points)} points; keep it to 1-3")
 
     for spellings in flair_spellings.values():
         if len(spellings) > 1:
@@ -188,17 +194,29 @@ def check_content():
 
 
 def build_experiences():
-    """Index data/experience/*.md for the sidebar (the browser can't list folders)."""
+    """Index data/experience/*.md for the sidebar and the home page's experience
+    cards (the browser can't list folders)."""
     items = []
     for path in sorted((DATA / "experience").glob("*.md")):
         meta = read_frontmatter(path)
-        items.append((path.name, {
+        card = meta.get("card") or {}
+        item = {
             "order": meta.get("order", 9999),
             "id": path.stem,
             "navTitle": meta.get("navTitle") or meta.get("experienceName") or path.stem,
             "hidden": meta.get("hidden") is True,
             "locked": meta.get("locked") is True,
-        }))
+        }
+        # Home page card (optional): name, role, dates and 1-3 short points
+        if card:
+            item.update({k: v for k, v in {
+                "title": card.get("title") or meta.get("experienceName"),
+                "role": card.get("role"),
+                "dates": card.get("dates"),
+                "points": card.get("points"),
+                "detailPageUrl": f"/experience.html?id={path.stem}",
+            }.items() if v})
+        items.append((path.name, item))
     experiences = [
         {k: v for k, v in item.items() if k != "order"}
         for item in ordered(items)

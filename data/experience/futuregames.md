@@ -59,4 +59,4 @@ For my graduation project I worked solo on [Cat Survival Craft](/project.html?id
 
 ## C# and C++
 
-The first course was C# in Unity, where we made a Vampire Survivors clone. After that the programme added C++ and Unreal Engine 5, which the later game projects were built in. C# and Unity are still what I use most for my own projects.
+The first course was C# in Unity, where we made a Vampire Survivors-style game. Mine was [Slime Murderer](/project.html?id=slime-murderer). After that the programme added C++ and Unreal Engine 5, which the later game projects were built in. C# and Unity are still what I use most for my own projects.

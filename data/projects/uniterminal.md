@@ -2,7 +2,7 @@
 id: uniterminal
 order: 30
 navTitle: UniTerminal
-section: Network and tools
+section: Solo projects
 links:
   github: https://github.com/NoSlimes/uniterminal
 card:

@@ -1,28 +1,29 @@
 ---
 id: slime-murderer
-order: 10
+order: 45
+section: Solo projects
 navTitle: Slime Murderer
-hidden: true
-locked: true
 links:
   github: ''
   demo: https://download.noslimes.com/Projects/Games/SLIME%20MURDERER/SLIME%20MURDERER.zip
 card:
-  description: '"Slime Murderer" is a <a href="https://store.steampowered.com/app/1794680/Vampire_Survivors/">Vampire Survivors</a> clone I made during my first course at FUTUREGAMES, the C# course. The game features procedural enemy waves and a variety of active and passive abilities.'
+  description: A Vampire Survivors-style survival game, made solo in my first course at Futuregames. Endless enemies, active and passive abilities, and status effects that run on a fixed tick.
   image: /assets/uploads/slime-murderer-00.webp
   imageCaption: Slime Murderer gameplay
-  duration: ''
+  duration: 04/09-2024 - 10/10-2024
   teamSize: 1
 pageTitle: Project - Slime Murderer
 heroImage: /assets/uploads/slime-murderer-oob.webp
 heroVideoUrl: ''
 projectName: Slime Murderer
-projectType: 'Course Project · Futuregames C# Unity Course'
+projectType: Course project · Game Programming with C#
 flairs:
 - Unity
 - C#
 - Futuregames
 projectInfo:
+- label: Project
+  value: Course project, Futuregames
 - label: Team Size
   value: 1
 - label: Engine
@@ -30,32 +31,69 @@ projectInfo:
 - label: Language
   value: C#
 - label: Duration
-  value: ''
+  value: 5 weeks, revisited in 2025
 - label: Key Features
   value: Endless | Abilities | Upgrades
 highlights:
-- Developed the entire game from scratch as a solo project in Unity.
-- Procedural enemy spawning and wave management
-- An extendable player ability and upgrade system
-- A custom status effect system
+- Made solo in five weeks as my first course project at Futuregames, graded VG
+- Abilities, upgrades and status effects as data, set up in the inspector
+- Status effects and other timed gameplay run on a fixed 30-ticks-per-second clock
+- Pooled enemies with spawning spread out over frames, so big waves don't stall the game
 galleryImages:
 - /assets/uploads/slime-murderer-00.webp
 - /assets/uploads/slime-murderer-01.webp
 videoURL: ''
 ---
 
-During my first C# course at Futuregames, we were tasked with making a clone of the game "Vampire Survivors". The goal was to replicate the core gameplay loop of surviving endless waves of enemies with auto-attacking weapons and a robust power-up system.
-
+Slime Murderer was my project in Game Programming with C#, my first course at Futuregames. The assignment was to make a game in the style of Vampire Survivors: survive endless waves of enemies and pick upgrades as you level up. I made it solo in about five weeks, and it was graded VG. The instructor's feedback is quoted on my [About page](/about.html).
 
 ## Replicating the Core Loop
 
-The biggest challenge was capturing the 'feel' of Vampire Survivors. Since I had never played the game before, I had to rely on gameplay videos and community feedback to understand its mechanics and pacing. I had to come up with my own interpretations of how certain systems worked, such as enemy spawn patterns and weapon behaviors. I opted to focus on active abilities rather than many passive ones to create a more engaging gameplay experience.
+I had never played Vampire Survivors, so I worked out its mechanics and pacing from gameplay videos and from what players wrote about it. Some systems, like the enemy spawn patterns and how the weapons behave, are my own interpretation. Unlike in Vampire Survivors, where weapons fire on their own, most abilities in Slime Murderer are active ones you fire yourself, with a few passive ones on top.
 
-## Custom Status Effects
+## A Fixed Tick for Gameplay
 
-I implemented a custom status effect system that supports various effects like burning and poison. This system uses inheritance, allowing a specific status effect class to be selected in the inspector for abilities, where its settings can also be adjusted.
+Timed gameplay, like status effects, doesn't count frames or seconds itself. A game ticker runs at 30 ticks per second, independent of the frame rate, and everything that registers with it gets a `Tick()` call. A status effect that lasts 5 seconds is 150 ticks, and one that deals damage every third of a second does so every 10 ticks, whatever the frame rate is.
 
-## Performance Optimization
+```csharp The ticker catches up on any ticks a frame has missed
+private void Update()
+{
+    float duration = 1f / TICKS_PER_SECOND;
+    tickTimer += Time.deltaTime;
 
-With hundreds of enemies and projectiles on screen, performance was crucial. I implemented a comprehensive object pooling system to avoid constant instantiation and destruction of GameObjects. This system uses a centralized manager with utility methods for easy spawning and includes proper cleanup mechanisms.
+    while (tickTimer >= duration)
+    {
+        tickTimer -= duration;
+        UpdateTick();
+    }
+}
+```
 
+## Status Effects as Classes
+
+Each status effect, like poison, fire or healing, is its own class that inherits from a base `StatusEffect` and only says what happens each interval. An ability's settings hold the effect with `[SerializeReference]`, so the specific effect class is picked in the inspector, along with its duration, interval and damage. Adding a new effect means writing one small class, with no changes to the abilities that use it.
+
+```csharp A new damage effect only needs its own class
+public class FireStatusEffect : DamageStatusEffect
+{
+    public FireStatusEffect(IStatusEffectRecipient recipient, int durationTicks, int effectIntervalTicks, float damagePerInterval)
+        : base(recipient, durationTicks, effectIntervalTicks, damagePerInterval) { }
+}
+```
+
+## Hundreds of Enemies
+
+With hundreds of enemies and projectiles on screen, creating and destroying GameObjects all the time would have been too slow. Enemies, projectiles and pickups all come from object pools, managed in one place with helper methods for spawning and returning objects. This was where I first wrote my own object pool. A reworked version of it now lives in my utility library, [UnityUtils](https://github.com/NoSlimes/UnityUtils).
+
+Spawning is spread out as well. When a wave is due, the enemies go into a buffer, and the spawner takes at most 50 from it at a time, with a short delay between each, so a big wave doesn't land in a single frame.
+
+## Coming Back to It
+
+The instructor's main note was that the project was hard to navigate: there were so many layers and helper systems that it was hard to see what the game itself was doing. I've kept that in mind since.
+
+In 2025 I came back to the project and kept working on it:
+
+- An online scoreboard, backed by a small API of my own.
+- I replaced a third-party in-game console with my own console and logging tools.
+- Enemy spawning is now driven by spawn rules, set up as ScriptableObjects, that look at the player's level and how long the run has lasted.
+- I refactored how character stats and upgrades work.

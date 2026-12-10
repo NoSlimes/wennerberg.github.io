@@ -2,7 +2,7 @@
 id: planetfactory
 order: 20
 navTitle: PlanetFactory
-section: Network and tools
+section: Solo projects
 highlighted: true
 links:
   github: ''

@@ -2,7 +2,7 @@
 id: cat-survival-craft
 order: 40
 navTitle: Cat Survival Craft
-section: Network and tools
+section: Solo projects
 links:
   github: ''
 card:

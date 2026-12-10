@@ -1,33 +1,13 @@
 # GENERATED FILE – do not edit.
 # Source: data/projects/*.md + data/sections.yml. Built by scripts/combine_projects.py
 sectionDescriptions:
-  Network and tools: Networking systems, tooling, and technical solo work.
+  Solo projects: Games and tools I built on my own, from course and graduation projects to my own side projects.
   Collaborative game projects: Team-based game projects built during my time at Futuregames. These projects were made in groups of up to 16 people over the course of 4-7 weeks, with varying scopes and themes.
 summaries:
-- id: slime-murderer
-  title: Slime Murderer
-  navTitle: Slime Murderer
-  projectType: Course Project · Futuregames C# Unity Course
-  flairs:
-  - Unity
-  - C#
-  - Futuregames
-  description: '"Slime Murderer" is a <a href="https://store.steampowered.com/app/1794680/Vampire_Survivors/">Vampire Survivors</a> clone I made during my first course at FUTUREGAMES, the C# course. The game features procedural enemy waves and a variety of active and passive abilities.'
-  imageSrc: /assets/uploads/slime-murderer-00.webp
-  imageCaption: Slime Murderer gameplay
-  cardVideoUrl: ''
-  duration: ''
-  teamSize: 1
-  detailPageUrl: /project.html?id=slime-murderer
-  links:
-    github: ''
-    demo: https://download.noslimes.com/Projects/Games/SLIME%20MURDERER/SLIME%20MURDERER.zip
-  hidden: true
-  locked: true
 - id: planetfactory
   title: PlanetFactory
   navTitle: PlanetFactory
-  section: Network and tools
+  section: Solo projects
   projectType: PvP Factory Builder
   flairs:
   - Unity
@@ -48,7 +28,7 @@ summaries:
 - id: uniterminal
   title: UniTerminal
   navTitle: UniTerminal
-  section: Network and tools
+  section: Solo projects
   projectType: In-Game Command Console
   flairs:
   - Unity
@@ -68,7 +48,7 @@ summaries:
 - id: cat-survival-craft
   title: Cat Survival Craft
   navTitle: Cat Survival Craft
-  section: Network and tools
+  section: Solo projects
   projectType: Survival Craft Prototype
   flairs:
   - Unity 6
@@ -85,6 +65,25 @@ summaries:
   detailPageUrl: /project.html?id=cat-survival-craft
   links:
     github: ''
+- id: slime-murderer
+  title: Slime Murderer
+  navTitle: Slime Murderer
+  section: Solo projects
+  projectType: Course project · Game Programming with C#
+  flairs:
+  - Unity
+  - C#
+  - Futuregames
+  description: A Vampire Survivors-style survival game, made solo in my first course at Futuregames. Endless enemies, active and passive abilities, and status effects that run on a fixed tick.
+  imageSrc: /assets/uploads/slime-murderer-00.webp
+  imageCaption: Slime Murderer gameplay
+  cardVideoUrl: ''
+  duration: 04/09-2024 - 10/10-2024
+  teamSize: 1
+  detailPageUrl: /project.html?id=slime-murderer
+  links:
+    github: ''
+    demo: https://download.noslimes.com/Projects/Games/SLIME%20MURDERER/SLIME%20MURDERER.zip
 - id: slaylien
   title: Slaylien
   navTitle: Slaylien

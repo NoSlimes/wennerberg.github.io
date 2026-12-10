@@ -38,7 +38,7 @@ I'm Elias, a game programmer from Växjö. I'm in the last stretch of the Game P
 
 > "Thousands of lines of code, made very cohesively in robust systems. […] All in all everything works really nice, the game is fun to play, I never once ran into an obvious bug or issue. […] I see you having no issue becoming either gameplay, tools, or engine dev."
 >
-> Course instructor, on my project in Game Programming with C#, my first course at Futuregames (graded VG)
+> Course instructor, on [Slime Murderer](/project.html?id=slime-murderer), my project in Game Programming with C#, my first course at Futuregames (graded VG)
 
 [More about Futuregames →](/experience.html?id=futuregames)
 

@@ -47,7 +47,7 @@ collections:
         label: "Section"
         widget: "string"
         required: false
-        hint: "Existing: 'Network and tools', 'Collaborative game projects'. Empty = ungrouped."
+        hint: "Existing: 'Solo projects', 'Collaborative game projects'. Empty = ungrouped."
       - { name: "highlighted", label: "Highlighted", widget: "boolean", required: false, default: false }
       - { name: "hidden", label: "Hidden", widget: "boolean", required: false, default: false }
       - { name: "locked", label: "Locked", widget: "boolean", required: false, default: false, hint: "Hides it everywhere AND blocks the page: visitors only see a locked notice. The data files stay public." }

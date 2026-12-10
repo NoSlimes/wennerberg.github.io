@@ -230,18 +230,17 @@ section#experience {
     display: none;
   }
 
+  // Lined up with the project sections below, not centered like the showreel
   > .project-card-section__header {
-    max-width: 1100px;
-    margin: 0 auto var(--space-m);
+    margin-bottom: var(--space-m);
   }
 }
 
 .experience-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
-  gap: var(--space-m);
-  max-width: 1100px;
-  margin: 0 auto;
+  // Same columns as the project cards; auto-fill so a lone card keeps its column width
+  grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr));
+  gap: var(--space-s) var(--space-l);
 }
 
 .experience-card {

@@ -227,7 +227,7 @@ function showHeroMessage({ pageTitle, variant, badge, title, text, links = [] })
       <p class="hidden-notice__title"></p>
       <p class="hidden-notice__text"></p>
     </div>
-    <div class="project-actions"><a class="button" href="/">Return to Home</a></div>
+    <div class="project-actions"><a class="button button--secondary" href="/">Return to Home</a></div>
   `;
   // textContent: the text can contain the id from the URL
   intro.querySelector('.hidden-notice__badge').textContent = badge;

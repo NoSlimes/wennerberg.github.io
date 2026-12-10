@@ -19,9 +19,11 @@ I'm Elias, a game programmer from Växjö. I'm in the last stretch of the Game P
 ### Evergreen IT AB · Game Programming Intern
 *May 2026 – Dec 2026 · Remote*
 
-- Engine systems and gameplay features in C++ for [Iterum](https://iterum.gg/), on the Evergreen Game Engine, a custom-built engine.
-- C# bot tools that automate GitHub and Azure DevOps workflows for the team.
-- Day-to-day team workflow in Azure DevOps and GitHub: work items, pull requests and code reviews.
+- C++ engine and gameplay work on [Iterum](https://iterum.gg/), a real-time strategy game built on Evergreen's in-house engine.
+- Tracked down why selecting a big army froze the UI and fixed it, taking those scenes from about 20 to 55–60 FPS. I [wrote it up for the Iterum blog](https://iterum.gg/blog/fixing-iterums-performance-issue-when-selecting-big-armies/).
+- Replaced linear lookups of units, armies, settlements and tiles with hash maps, about 895x faster in a benchmark.
+- Started the team's Discord bot in C#, which uses the Claude API to turn Discord conversations into Azure DevOps tickets.
+- Day-to-day work in Azure DevOps and GitHub: work items, pull requests and code reviews.
 
 [More about the internship →](/experience.html?id=evergreen-internship)
 

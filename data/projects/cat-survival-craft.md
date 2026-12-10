@@ -48,6 +48,8 @@ videoURL: /assets/uploads/cat-survival.mp4
 
 Cat Survival Craft is my graduation project at Futuregames: a solo multiplayer survival-crafting prototype in Unity 6, built with Netcode for GameObjects. You gather resources, craft tools and build a base together with other players, and the cats were meant to be at the heart of it. Most of my time went into the systems underneath: a server-authoritative inventory, item data, crafting, building and saving.
 
+The player character model is by [Felicia Sjöqvist](https://www.artstation.com/fillasqvist).
+
 ## Server-Authoritative Inventory
 
 Every inventory in the game, the player's own, a chest, a furnace, is the same `Inventory` component, and only the server ever changes it. Clients don't move items themselves; they ask the server to, and the server checks the request before doing anything.

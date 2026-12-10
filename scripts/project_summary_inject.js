@@ -150,9 +150,11 @@ async function injectProjectSummaries() {
             const raw = String(durationValue).trim();
             if (!raw) return '';
 
+            const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
             const shortWeekMatch = raw.match(/^(\d+)\s*weeks?$/i);
             if (shortWeekMatch) {
-                return `${shortWeekMatch[1]}w`;
+                return plural(Number(shortWeekMatch[1]), 'week');
             }
 
             const rangeMatch = raw.match(/^(\d{1,2}\/\d{1,2}-\d{4})\s*-\s*(\d{1,2}\/\d{1,2}-\d{4})?\s*$/);
@@ -161,20 +163,20 @@ async function injectProjectSummaries() {
             const startDate = parseProjectDate(rangeMatch[1]);
             if (!startDate) return raw;
 
-            let endDate;
-            if (rangeMatch[2]) {
-                endDate = parseProjectDate(rangeMatch[2]);
-                if (!endDate) return raw;
-            } else {
-                const now = new Date();
-                endDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+            // Still going: "Since Sep 2025"
+            if (!rangeMatch[2]) {
+                const month = startDate.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+                return `Since ${month} ${startDate.getUTCFullYear()}`;
             }
 
-            if (endDate.getTime() < startDate.getTime()) return raw;
+            const endDate = parseProjectDate(rangeMatch[2]);
+            if (!endDate || endDate.getTime() < startDate.getTime()) return raw;
 
-            const millisecondsPerWeek = 1000 * 60 * 60 * 24 * 7;
-            const totalWeeks = Math.floor((endDate.getTime() - startDate.getTime()) / millisecondsPerWeek);
-            return `${totalWeeks}w`;
+            // Weeks for short projects, months once it's past about three months
+            const days = (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24);
+            const weeks = Math.floor(days / 7);
+            if (weeks < 13) return plural(Math.max(weeks, 1), 'week');
+            return plural(Math.round(days / 30.44), 'month');
         }
 
         function formatProjectMeta(project) {
@@ -189,7 +191,7 @@ async function injectProjectSummaries() {
                     if (numericTeamSize === 1) {
                         parts.push('Solo');
                     } else {
-                        parts.push(`Team ${numericTeamSize}`);
+                        parts.push(`${numericTeamSize}-person team`);
                     }
                 } else {
                     parts.push(rawTeamSize);
@@ -212,10 +214,10 @@ async function injectProjectSummaries() {
                 ? ''
                 : String(rawStatus).trim();
             if (statusText) {
-                parts.push(statusText);
+                parts.push(statusText.charAt(0).toUpperCase() + statusText.slice(1));
             }
 
-            return parts.join(' • ');
+            return parts.join(' · ');
         }
 
         function createProjectCard(project) {
@@ -237,8 +239,9 @@ async function injectProjectSummaries() {
                 ${mediaHtml}
                 ${renderToolbar(project.links || {})}
                 <div class="project-card-content">
-                    <h2 class="project-card-title">${project.projectType}</h2>
-                    <p class="project-card__title"><a class="project-card__link" href="${project.detailPageUrl}">${project.title}</a>${metaLabel ? `<span class="project-card__duration">${metaLabel}</span>` : ''}</p>
+                    <p class="project-card__type">${project.projectType}</p>
+                    <h3 class="project-card__title"><a class="project-card__link" href="${project.detailPageUrl}">${project.title}</a></h3>
+                    ${metaLabel ? `<p class="project-card__meta">${metaLabel}</p>` : ''}
                     <div class="project-flairs">${flairsHTML}</div>
                     <p class="project-card__description">${project.description}</p>
                     ${trello ? `<div class="project-links"><a href="${trello}" class="button button--secondary" target="_blank" rel="noopener noreferrer">Trello</a></div>` : ''}

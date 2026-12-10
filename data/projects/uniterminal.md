@@ -11,7 +11,7 @@ card:
   imageCaption: UniTerminal — in-game developer console
   duration: 30/9-2025 -
   teamSize: 1
-  status: intermittent development
+  status: on and off
 pageTitle: Project - UniTerminal
 heroImage: /assets/uploads/hero.webp
 heroVideoUrl: ''

@@ -34,11 +34,11 @@ summaries:
   - C#
   - Networking (NGO)
   - Systems Architecture
-  description: A networked RTS factory builder set on a spherical hex-grid. Fully server authoritative.
+  description: A multiplayer factory builder on hex-tiled planets. Build production chains, then fire missiles at the other players' planets. Fully server-authoritative.
   imageSrc: /assets/uploads/nuke_command.webp
   imageCaption: In-progress image
   cardVideoUrl: ''
-  duration: 13/11-2025 - 5/3-2026
+  duration: 13/11-2025 -
   teamSize: 1
   detailPageUrl: /project.html?id=planetfactory
   links:
@@ -61,7 +61,7 @@ summaries:
   cardVideoUrl: ''
   duration: 30/9-2025 -
   teamSize: 1
-  status: intermittent development
+  status: on and off
   detailPageUrl: /project.html?id=uniterminal
   links:
     github: https://github.com/NoSlimes/uniterminal
@@ -139,7 +139,7 @@ summaries:
   - C++
   - Group Project
   - Futuregames
-  description: 2.5D two player side scroller in Unreal Engine 5 where players control 2 characters tethered together. I primarily worked on the tether mechanic and player movement.
+  description: 2.5D two-player side-scrolling platformer in Unreal Engine 5, where the two characters are tethered together. I mainly worked on the tether and player movement.
   imageSrc: /assets/uploads/tamashii.webp
   imageCaption: Splash screen for Tamashii
   cardVideoUrl: https://download.noslimes.com/Futuregames/GP4/Trailer_Tamashii_1min.mp4

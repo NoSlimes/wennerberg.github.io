@@ -9,7 +9,7 @@ links:
   github: ''
   demo: https://futuregames.itch.io/tamashii
 card:
-  description: 2.5D two-player side-scrolling platformer in Unreal Engine 5, where the two characters are tethered together. I mainly worked on the tether and player movement.
+  description: 2.5D two-player side-scrolling platformer in Unreal Engine 5, where the two characters are tethered together. I mainly worked in C++ on the tether, a spring of my own, and on player movement.
   imageCaption: Splash screen for Tamashii
   duration: 4 weeks
   teamSize: 11
@@ -34,25 +34,25 @@ projectInfo:
 - label: Duration
   value: 4 weeks
 highlights:
-- Implemented the tether system and 3D movement bounds volumes for the players.
-- Built and tuned player movement features including wall jump and double jump.
+- Built the tether that ties the two players together, and the volumes that keep them inside the playable space
+- Built and tuned player movement, including jumping, wall jumps and double jumps
+
 ---
 
-Tamashii is a 2.5D two-player side-scrolling platformer built in Unreal Engine 5 where both players are linked by a tether. The main technical challenge was balancing physical coupling with responsive controls so the tether creates meaningful cooperation without making traversal feel unstable.
+Tamashii is a 2.5D two-player side-scrolling platformer, made in Unreal Engine 5 by a team of 11 in four weeks. The two players are tied together by a tether, so neither of them can get far without the other. I worked on the tether and on player movement, almost all of it in C++.
 
-## My Role
+## The Tether
 
-- Implemented the tether system and 3D movement bounds volumes for the players.
-- Developed core movement behavior, including wall jump and double jump.
+The tether is the game's core mechanic. Because the players are tied together, one player's speed, jump timing and position change where the other one ends up.
 
-## Tether Mechanic
+I wrote the tether in C++ as my own spring, rather than using Unreal's physics constraints or cable component.
 
-The tether is Tamashii's core gameplay system. Because both players are mechanically coupled, one player's acceleration, jump timing, and position directly affect the other player's movement outcome. 
+The first versions had a strong tether that one player could hang from and swing on. That was the original idea, but in four weeks it was too hard to tune and to build puzzles around. In the final game the spring is much weaker. The tether still pulls the players together and helps one of them catch up when they fall behind, but it isn't strong enough to swing on.
 
-Early prototypes used a high-strength tether that allowed hanging and swinging with it. While that version was the initial vision, time constraints proved it difficult to tune it and develop puzzles around it. 
+## Movement Bounds
 
-In the end, the tether still contributes pull and recovery assistance, but is no longer strong enough to allow the players to swing.
+The levels are 3D, but the game plays like a side-scroller. I built the movement bounds: volumes placed in the level that limit where the players can move, so they stay inside the playable space.
 
 ## Player Movement
 
-I implemented movement behavior around tether constraints, including jump handling, wall jumps, and double jumps. 
+I built the player movement on top of the tether: jumping, wall jumps and double jumps. Most of the work was tuning them, so they still feel responsive while the tether pulls on the player.

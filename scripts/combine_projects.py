@@ -162,6 +162,9 @@ def check_content():
         if not ID_PATTERN.match(path.stem):
             problems.append(f"{rel}: file name must be lowercase letters, digits, - or _ (it is the page's id)")
         note_flairs(rel, meta.get("flairs"))
+        highlights = meta.get("highlights") or []
+        if not isinstance(highlights, list) or not all(isinstance(h, str) for h in highlights):
+            problems.append(f"{rel}: highlights must be a list of plain text (a ': ' inside a highlight needs quotes)")
         if path.parent.name == "projects":
             if meta.get("id") and meta["id"] != path.stem:
                 problems.append(f"{rel}: id '{meta['id']}' must match the file name")

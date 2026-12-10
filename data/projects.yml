@@ -138,7 +138,7 @@ summaries:
   - C++
   - Group Project
   - Futuregames
-  description: 2.5D two-player side-scrolling platformer in Unreal Engine 5, where the two characters are tethered together. I mainly worked on the tether and player movement.
+  description: 2.5D two-player side-scrolling platformer in Unreal Engine 5, where the two characters are tethered together. I mainly worked in C++ on the tether, a spring of my own, and on player movement.
   imageSrc: /assets/uploads/tamashii.webp
   imageCaption: Splash screen for Tamashii
   cardVideoUrl: https://download.noslimes.com/Futuregames/GP4/Trailer_Tamashii_1min.mp4

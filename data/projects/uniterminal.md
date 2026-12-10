@@ -35,46 +35,51 @@ galleryImages: []
 videoURL: ''
 highlights:
 - Optimizes developer velocity by providing a project-agnostic debug bridge.
-- Implements a metadata baking system for zero-cost runtime command discovery.
+- Implements a metadata baking system for near-zero-cost runtime command discovery.
 - Supports complex argument parsing (Vectors, Enums, Quaternions) out of the box.
 - Features a declarative API with bitwise flags for granular permission control.
 ---
 
 UniTerminal is a high-performance in-game developer console designed to eliminate slow iteration loops. It serves as a project-agnostic bridge to game logic, enabling real-time state manipulation and testing without the need for constant recompilation or custom debug UIs.
 
-## Async Metadata Baking
+## Metadata Baking
 
-To ensure UniTerminal has a near-zero impact on runtime performance, I implemented a `Metadata Baking` system. Traditional reflection-based consoles scan all assemblies at startup, causing noticeable CPU spikes and "hitchy" loading screens.
+To keep UniTerminal's startup cost close to zero, I built a metadata baking system. Reflection-based consoles usually scan every assembly when the game starts, which means CPU spikes and hitchy loading screens.
 
-Instead, UniTerminal hooks into the Unity compilation pipeline and pre-scans methods in the Editor, serializing the metadata into a ScriptableObject. To keep the Editor responsive, I implemented an `Async Discovery` system using `Task.Run` and Unity's `Progress` API to display progrees. This offloads the scan to a background thread so the cache builds without locking the UI.
+UniTerminal does that work in the Editor instead. After every compile it collects all `[ConsoleCommand]` methods and serializes their metadata into a ScriptableObject, which the game just loads at startup.
 
-This shifts the `O(N)` cost of assembly scanning to edit-time, allowing the runtime to initialize in constant time. The performance difference is massive: in this example loading from the baked cache takes `~1.8ms`, compared to `~9.6 seconds` for a full runtime scan. That is about a `5200x` increase in startup performance!
+The editor gets the command list from Unity's `TypeCache`, which already indexes attributes at compile time, so it only touches methods that actually have `[ConsoleCommand]` instead of reflecting over every method in every assembly. Mods loaded at runtime aren't in `TypeCache`, so for those it falls back to a reflection scan on a background thread (`Task.Run`, with progress shown through Unity's `Progress` API). The cache is also only saved when the commands actually changed, so it doesn't show up as a diff in version control for no reason.
 
-```csharp
-// Offloads the expensive Reflection scan to a background thread to keep the Editor responsive
-internal static async void DiscoverCommandsEditor()
+This moves the reflection scan over every assembly to edit time, so the runtime only loads what was baked. In this example, loading from the baked cache takes ~1.8 ms, compared to ~9.6 seconds for a full runtime scan, about **5300x** faster.
+
+```csharp Baking and loading the command cache
+// Editor: TypeCache is indexed at compile time, so this only touches methods that
+// actually have [ConsoleCommand], instead of every method in every assembly
+var methods = TypeCache.GetMethodsWithAttribute<ConsoleCommandAttribute>();
+for (int i = 0; i < methods.Count; i++)
 {
-    int taskId = Progress.Start("UniTerminal", "Building Command Cache...");
-    try
-    {
-        await DiscoverCommandsAsync(AppDomain.CurrentDomain.GetAssemblies(), true, 
-            (progress, message) => Progress.Report(taskId, progress, message));
-    }
-    finally { Progress.Finish(taskId); }
+    var entry = CreateCommandEntry(methods[i]);
+    if (entry == null) continue;
+    validCommands.Add(entry);
+    RegisterEntryInDictionary(entry);
 }
 
-// Reconstructs the command dictionary from the cached metadata at runtime
+// Runtime: rebuilds the command dictionary from the baked metadata
 public static void LoadCache()
 {
-    _cache = Resources.Load<ConsoleCommandCache>("UniTerminal/UniTerminalCommandCache");
-    
-    foreach (var entry in _cache.Commands)
+    cache = Resources.Load<ConsoleCommandCache>("UniTerminal/UniTerminalCommandCache");
+
+    foreach (var entry in cache.Commands)
     {
-        Type type = Type.GetType(entry.DeclaringTypeName);
-        var paramTypes = entry.ParameterTypes.Select(Type.GetType).ToArray();
+        var type = ResolveType(entry.DeclaringTypeName, typeCache);
+        // ... resolve parameter types the same way ...
         var method = type.GetMethod(entry.MethodName, flags, null, paramTypes, null);
-        
-        // Map method info and cache for execution...
+
+        // Static commands get a typed delegate, which is faster to call than MethodInfo.Invoke
+        if (method.IsStatic)
+            entry.Delegate = Delegate.CreateDelegate(Expression.GetActionType(paramTypes), method);
+
+        RegisterEntryInDictionary(entry);
     }
 }
 ```
@@ -91,7 +96,7 @@ The system is built around a declarative, attribute-driven API. Developers can c
 ### Permission Control via Bitwise Flags
 The system utilizes a `CommandFlags` enum to manage command availability across different contexts. This allows for granular control, such as marking specific commands as "Cheat" only or stripping debug tools from release builds.
 
-```csharp
+```csharp A debug-only cheat command
 // Example: A cheat command restricted to debug builds and hidden from the help menu
 [ConsoleCommand("ghost_mode", "Enables noclip and invisibility.", 
     Flags = CommandFlags.Cheat | CommandFlags.DebugOnly | CommandFlags.Hidden)]
@@ -104,7 +109,7 @@ public static void ToggleGhostMode(bool enabled)
 ### Intelligent Type Parsing & Suggestions
 UniTerminal includes a custom parser for primitives and Unity-specific types, alongside a dynamic autocomplete system that allows for custom data providers.
 
-```csharp
+```csharp Command with custom autocomplete
 [ConsoleCommand("test_attack", "Tests an attack from the local player to a target player on a specified tile.", AutoCompleteProvider = nameof(TestAttackAutoComplete))]
 public void TestAttackCommand(CommandResponseDelegate response, string weaponName, int sourceTileId, string targetPlayerName, int targetTileId)
 {
@@ -136,9 +141,9 @@ private static IEnumerable<string> TestAttackAutoComplete(int argIndex)
 
 ### Help and Overloads
 
-As every other command console in existence—UniTerminal has a help command. The help command lists all commands and their different overloads. Because the system tracks method signatures during the baking process, you can have multiple versions of the same command and the console will show you all of them.
+Like every other command console in existence, UniTerminal has a help command. The help command lists all commands and their different overloads. Because the system tracks method signatures during the baking process, you can have multiple versions of the same command and the console will show you all of them.
 
-```csharp
+```csharp Printing an error
 [ConsoleCommand("error", "Prints an error")]
 private static void ErrorCommand(CommandResponseDelegate r)
 {
@@ -158,12 +163,12 @@ While you're typing, the console looks at where your cursor is and tells you exa
 If you have multiple overloads for a single command, it will even aggregate the parameter names for that slot (e.g., `message | duration`), so you always know what your options are without having to run the help command first.
 
 ### Zero-Maintenance Documentation
-The best part is that the developer don't have to manually write or update documentation. Since the system "bakes" everything directly from the source code, the help command is always 100% accurate. If the developer changes a parameter name or add a default value in the C# code, the console reflects that change immediately after the next compilation—no manual updates required. The obvious exception for this is the command description.
+The best part is that the developer doesn't have to manually write or update documentation. Since the system "bakes" everything directly from the source code, the help command is always 100% accurate. If the developer changes a parameter name or adds a default value in the C# code, the console reflects that change immediately after the next compilation—no manual updates required. The obvious exception to this is the command description.
 
 ![Help command showcase](/assets/uploads/help_overloads.webp)
 
 ## Error Handling
-Everyone runs into some issues once in a while while coding. It's unavoidable. To prevent said issues crashing the whole program - UniTerminal wraps all command execution in try/catch blocks. In debug builds It outputs the full stack trace so the developer can track down what actually went wrong. They are displayed visually distinct in the console window. 
+Everyone runs into issues once in a while when coding. It's unavoidable. To keep those issues from crashing the whole program, UniTerminal wraps all command execution in try/catch blocks. In debug builds it outputs the full stack trace so the developer can track down what actually went wrong. Errors are displayed visually distinct in the console window. 
 
 ![UniTerminal errors](/assets/uploads/errors.webp)
 

@@ -32,7 +32,7 @@ projectInfo:
 - label: Language
   value: C#
 - label: Duration
-  value: IN PROGRESS
+  value: In progress
 codeLanguage: csharp
 highlights:
 - Scalable, Addressables-powered data architecture built for modular asset management.
@@ -41,7 +41,7 @@ highlights:
 - Developed an authoritative combat system with deterministic projectile path reconstruction.
 ---
 
-PlanetFactory is an RTS factory builder set on a spherical hexagonal grid, focusing on automation, resource management, and real-time PVP combat. 
+PlanetFactory is an RTS factory builder set on a spherical hexagonal grid, focusing on automation, resource management, and real-time PvP combat. 
 
 ## Modular Generic Databases
 

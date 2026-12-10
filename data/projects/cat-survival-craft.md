@@ -16,7 +16,7 @@ card:
 pageTitle: Project - Cat Survival Craft
 heroImage: /assets/uploads/cat-survival.webp
 heroVideoUrl: ''
-projectName: CAT SURVIVAL CRAFT
+projectName: Cat Survival Craft
 projectType: 'Survival Craft Prototype · Futuregames Graduation Project'
 flairs:
 - Unity 6

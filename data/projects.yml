@@ -5,7 +5,7 @@ sectionDescriptions:
   Collaborative game projects: Team-based game projects built during my time at Futuregames. These projects were made in groups of up to 16 people over the course of 4-7 weeks, with varying scopes and themes.
 summaries:
 - id: slime-murderer
-  title: SLIME MURDERER
+  title: Slime Murderer
   navTitle: Slime Murderer
   projectType: Course Project · Futuregames C# Unity Course
   flairs:
@@ -14,7 +14,7 @@ summaries:
   - Futuregames
   description: '"Slime Murderer" is a <a href="https://store.steampowered.com/app/1794680/Vampire_Survivors/">Vampire Survivors</a> clone I made during my first course at FUTUREGAMES, the C# course. The game features procedural enemy waves and a variety of active and passive abilities.'
   imageSrc: /assets/uploads/slime-murderer-00.webp
-  imageCaption: SLIME MURDERER gameplay
+  imageCaption: Slime Murderer gameplay
   cardVideoUrl: ''
   duration: ''
   teamSize: 1
@@ -66,7 +66,7 @@ summaries:
   links:
     github: https://github.com/NoSlimes/uniterminal
 - id: cat-survival-craft
-  title: CAT SURVIVAL CRAFT
+  title: Cat Survival Craft
   navTitle: Cat Survival Craft
   section: Network and tools
   projectType: Survival Craft Prototype
@@ -87,7 +87,7 @@ summaries:
     github: ''
   stub: true
 - id: slaylien
-  title: SLAYLIEN
+  title: Slaylien
   navTitle: Slaylien
   section: Collaborative game projects
   projectType: Game Project 3 · Futuregames
@@ -109,7 +109,7 @@ summaries:
     demo: https://futuregames.itch.io/slaylien
   hidden: false
 - id: dead_sector
-  title: DEAD SECTOR
+  title: Dead Sector
   navTitle: Dead Sector
   section: Collaborative game projects
   projectType: Game Project 2 · Futuregames
@@ -131,7 +131,7 @@ summaries:
   hidden: false
   stub: true
 - id: tamashii
-  title: TAMASHII
+  title: Tamashii
   navTitle: Tamashii
   section: Collaborative game projects
   projectType: Game Project 4 · Futuregames

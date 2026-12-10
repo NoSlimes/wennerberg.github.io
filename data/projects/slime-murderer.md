@@ -10,13 +10,13 @@ links:
 card:
   description: '"Slime Murderer" is a <a href="https://store.steampowered.com/app/1794680/Vampire_Survivors/">Vampire Survivors</a> clone I made during my first course at FUTUREGAMES, the C# course. The game features procedural enemy waves and a variety of active and passive abilities.'
   image: /assets/uploads/slime-murderer-00.webp
-  imageCaption: SLIME MURDERER gameplay
+  imageCaption: Slime Murderer gameplay
   duration: ''
   teamSize: 1
 pageTitle: Project - Slime Murderer
 heroImage: /assets/uploads/slime-murderer-oob.webp
 heroVideoUrl: ''
-projectName: SLIME MURDERER
+projectName: Slime Murderer
 projectType: 'Course Project · Futuregames C# Unity Course'
 flairs:
 - Unity

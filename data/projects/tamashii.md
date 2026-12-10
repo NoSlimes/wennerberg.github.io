@@ -13,10 +13,10 @@ card:
   imageCaption: Splash screen for Tamashii
   duration: 4 weeks
   teamSize: 11
-pageTitle: Project - TAMASHII
+pageTitle: Project - Tamashii
 heroImage: /assets/uploads/tamashii.webp
 heroVideoUrl: https://download.noslimes.com/Futuregames/GP4/Trailer_Tamashii_1min.mp4
-projectName: TAMASHII
+projectName: Tamashii
 projectType: 'Game Project 4 · Futuregames'
 flairs:
 - Unreal Engine 5
@@ -47,7 +47,7 @@ Tamashii is a 2.5D co-op platformer built in Unreal Engine 5 where both players 
 
 ## Tether Mechanic
 
-The tether is Tamashii's core gameplay system. Because both players are mechanically coupled, one player's acceleration, jump timing, and position directly affects the other player's movement outcome. 
+The tether is Tamashii's core gameplay system. Because both players are mechanically coupled, one player's acceleration, jump timing, and position directly affect the other player's movement outcome. 
 
 Early prototypes used a high-strength tether that allowed hanging and swinging with it. While that version was the initial vision, time constraints proved it difficult to tune it and develop puzzles around it. 
 

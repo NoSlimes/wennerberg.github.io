@@ -13,10 +13,10 @@ card:
   imageCaption: Splash screen for Dead Sector
   duration: 4 weeks
   teamSize: 16
-pageTitle: Project - DEAD SECTOR
+pageTitle: Project - Dead Sector
 heroImage: /assets/uploads/dead_sector.jpg
 heroVideoUrl: https://youtu.be/NRYq1QncCZc?t=12
-projectName: DEAD SECTOR
+projectName: Dead Sector
 projectType: 'Game Project 2 · Futuregames'
 flairs:
 - Unity

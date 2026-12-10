@@ -12,10 +12,10 @@ card:
   imageCaption: Slaylien
   duration: 7 weeks
   teamSize: 11
-pageTitle: Project - SLAYLIEN
+pageTitle: Project - Slaylien
 heroImage: /assets/uploads/slaylien.png
 heroVideoUrl: https://youtu.be/BY15e9aDYMk?t=3
-projectName: SLAYLIEN
+projectName: Slaylien
 projectType: 'Game Project 3 · Futuregames'
 flairs:
 - Unreal Engine 5
@@ -45,7 +45,7 @@ galleryImages:
 videoURL: https://youtu.be/BY15e9aDYMk?t=3
 ---
 
-Slaylien is a third-person wave-defense game where players control a team of three characters to fend off hordes of insectoid aliens. The game features a unique character switching mechanic with AI handover where players can switch between characters in real-time to utilize their unique abilities.
+Slaylien is a third-person wave-defense game where players control a team of three characters to fend off hordes of insectoid aliens. The game features a character switching mechanic with AI handover, where players can switch between characters in real time to use their unique abilities.
 
 ## My Role
 
@@ -58,7 +58,7 @@ Slaylien is a third-person wave-defense game where players control a team of thr
 
 ### The Character Switching Mechanic
 
-The core design pillar was creating a dynamic combat experience. Instead of being locked into one playstyle, players can instantly swap between a tank, a damage-dealer, and a ranged character. This was implemented in C++, using the possession system of the character/controllers in Unreal—when one character is unpossessed, the next gets posessed.
+The core design pillar was creating a dynamic combat experience. Instead of being locked into one playstyle, players can instantly swap between a tank, a damage-dealer, and a ranged character. This was implemented in C++, using the possession system of the character/controllers in Unreal—when one character is unpossessed, the next gets possessed.
 
 I built the controller flow that cycles through alive units, cleanly hands off possession, and keeps camera ownership consistent so swaps feel immediate and readable in combat.
 
@@ -124,11 +124,11 @@ void APlayerUnitController::OnPossessDefender(APawn* InPawn)
 
 ### AI Development
 
-The alien AI was developed using Unreal's Behavior Trees and Blackboards. This allowed us to quickly prototype behaviours and easily adjust their parameters for balancing. When impleting the AI, I decided to aplit the characters, Units, in the game into two categories; Units that are controllable by the player, and Units that are solely controlled by the AI. This allowed us to create a more complex AI system, where the AI could control the alien units, while the player could control their own characters. When the player switches from a character, an AI controller kicks in, and takes control over the character, continuing to fight the aliens.
+The alien AI was developed using Unreal's Behavior Trees and Blackboards. This allowed us to quickly prototype behaviors and easily adjust their parameters for balancing. When implementing the AI, I decided to split the characters (Units) in the game into two categories: Units that are controllable by the player, and Units that are solely controlled by the AI. This allowed us to create a more complex AI system, where the AI could control the alien units, while the player could control their own characters. When the player switches from a character, an AI controller kicks in, and takes control over the character, continuing to fight the aliens.
 
 ### Wave Defense Mechanics
 
-The game features a wave-based system where players must survive increasingly difficult waves of enemies. The wave spawning system was designed to be data-driven, allowing designers to easily adjust enemy types, spawn rates, and wave difficulty without needing to modify code. During showcases we could tweak wave configs live for quick pacing changes. When the game starts the wave manager reads the wave configuration file and spanws the wave based on it.
+The game features a wave-based system where players must survive increasingly difficult waves of enemies. The wave spawning system was designed to be data-driven, allowing designers to easily adjust enemy types, spawn rates, and wave difficulty without needing to modify code. When the game starts, the wave manager reads the wave configuration file and spawns the waves based on it.
 
 During the live showcase, we hot-modified the JSON to adjust waves on the fly without a rebuild.
 

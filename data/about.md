@@ -36,9 +36,9 @@ I'm Elias, a game programmer from Växjö. I'm in the last stretch of the Game P
 - Four team game projects together with artists and designers, in teams of up to 16 people.
 - A solo graduation project, [Cat Survival Craft](/project.html?id=cat-survival-craft), a networked survival-crafting prototype in Unity 6.
 
-> "Your coding skills are excellent. You're at the stage where you can focus on overall system architecture and a specialization path—gameplay, tools, or engine development. I see you having no issue succeeding in any of them."
+> "Thousands of lines of code, made very cohesively in robust systems. […] All in all everything works really nice, the game is fun to play, I never once ran into an obvious bug or issue. […] I see you having no issue becoming either gameplay, tools, or engine dev."
 >
-> Course instructor, C# Programming at Futuregames
+> Course instructor, on my project in Game Programming with C#, my first course at Futuregames (graded VG)
 
 [More about Futuregames →](/experience.html?id=futuregames)
 

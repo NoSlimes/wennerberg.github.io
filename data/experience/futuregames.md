@@ -51,7 +51,7 @@ Every few months the whole class gets split into teams with artists and designer
 - **[Slaylien](/project.html?id=slaylien)** (Game Project 3, Unreal Engine 5, 11 people): a third-person shooter. I made the JSON-driven wave manager, the AI and swapping between three characters with automatic AI handover.
 - **[Dead Sector](/project.html?id=dead_sector)** (Game Project 2, Unity, 16 people): a top-down sci-fi shooter where I built the menus, the quest system, scene loading and dialog.
 
-There was also a racing game where I ended up as a generalist and kind of unofficial lead. All of them are in the showreel below.
+There was also a racing game where I built the input interface for the cars, so players and the AI drive through the same interface, and otherwise worked as a generalist. All of them are in the showreel below.
 
 ## Graduation Project
 

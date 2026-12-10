@@ -13,6 +13,7 @@ card:
   image: /assets/uploads/nuke_command.webp
   imageCaption: In-progress image
   duration: 13/11-2025 -
+  status: on and off
   teamSize: 1
 pageTitle: Project - PlanetFactory
 heroImage: /assets/uploads/planetfactoryplanets.webp
@@ -26,7 +27,7 @@ flairs:
 - Systems Architecture
 projectInfo:
 - label: Status
-  value: In development
+  value: On and off
 - label: Engine
   value: Unity 6 (Addressables + NGO)
 - label: Language

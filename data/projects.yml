@@ -20,6 +20,7 @@ summaries:
   cardVideoUrl: ''
   duration: 13/11-2025 -
   teamSize: 1
+  status: on and off
   detailPageUrl: /project.html?id=planetfactory
   links:
     github: ''

@@ -117,7 +117,7 @@ summaries:
   - C#
   - Group Project
   - Futuregames
-  description: Top-down sci-fi shooter in Unity. I implemented most UI and the quest system.
+  description: Top-down sci-fi shooter in Unity. I built the menus, the quest system, scene loading and dialog.
   imageSrc: /assets/uploads/dead_sector.jpg
   imageCaption: Splash screen for Dead Sector
   cardVideoUrl: https://youtu.be/NRYq1QncCZc?t=12
@@ -128,7 +128,6 @@ summaries:
     github: ''
     demo: https://futuregames.itch.io/dead-sector
   hidden: false
-  stub: true
 - id: tamashii
   title: Tamashii
   navTitle: Tamashii

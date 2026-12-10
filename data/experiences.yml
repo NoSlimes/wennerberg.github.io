@@ -5,6 +5,14 @@ experiences:
   navTitle: Evergreen Internship
   hidden: false
   locked: false
+  title: Evergreen IT AB
+  role: Game Programming Intern
+  dates: May – Dec 2026
+  points:
+  - Fixed a UI bottleneck in Iterum, taking large-army scenes from ~20 to ~55–60 FPS
+  - Replaced linear ID lookups with hash maps, about 895x faster
+  - Started the team's Discord bot, which turns conversations into DevOps tickets with the Claude API
+  detailPageUrl: /experience.html?id=evergreen-internship
 - id: futuregames
   navTitle: Futuregames
   hidden: false

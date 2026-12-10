@@ -6,7 +6,6 @@ videoURL: '/assets/videos/futuregames-showreel.mp4'
 experienceName: Futuregames
 navTitle: Futuregames
 order: 20
-stub: true
 hidden: false
 locked: false
 experienceType: 'Game Programming · Higher Vocational Education'

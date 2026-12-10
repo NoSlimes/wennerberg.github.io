@@ -50,7 +50,7 @@ UniTerminal does that work in the Editor instead. After every compile it collect
 
 The editor gets the command list from Unity's `TypeCache`, which already indexes attributes at compile time, so it only touches methods that actually have `[ConsoleCommand]` instead of reflecting over every method in every assembly. Mods loaded at runtime aren't in `TypeCache`, so for those it falls back to a reflection scan on a background thread (`Task.Run`, with progress shown through Unity's `Progress` API). The cache is also only saved when the commands actually changed, so it doesn't show up as a diff in version control for no reason.
 
-This moves the reflection scan over every assembly to edit time, so the runtime only loads what was baked. In this example, loading from the baked cache takes ~1.8 ms, compared to ~9.6 seconds for a full runtime scan, about **5300x** faster.
+This moves the reflection scan over every assembly to edit time, so the runtime only loads what was baked. In this example, loading from the baked cache takes ~1.8 ms, compared to ~9.6 seconds for a full runtime scan, about **5200x** faster.
 
 ```csharp Baking and loading the command cache
 // Editor: TypeCache is indexed at compile time, so this only touches methods that
